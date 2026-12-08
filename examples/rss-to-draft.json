@@ -1,0 +1,30 @@
+{
+  "name": "Indrava: new RSS item to draft",
+  "nodes": [
+    {
+      "parameters": { "pollTimes": { "item": [{ "mode": "everyHour" }] } },
+      "name": "RSS Feed Trigger",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "post",
+        "operation": "create",
+        "text": "={{$json.title}} {{$json.link}}",
+        "channelIds": "CHANNEL_ID"
+      },
+      "name": "Indrava",
+      "type": "n8n-nodes-indrava.indrava",
+      "typeVersion": 1,
+      "position": [260, 0],
+      "credentials": { "indravaApi": { "name": "Indrava API" } }
+    }
+  ],
+  "connections": {
+    "RSS Feed Trigger": { "main": [[{ "node": "Indrava", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}

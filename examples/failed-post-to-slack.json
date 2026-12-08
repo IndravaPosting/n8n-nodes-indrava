@@ -1,0 +1,25 @@
+{
+  "name": "Indrava: failed post to Slack",
+  "nodes": [
+    {
+      "parameters": { "events": ["post.failed", "target.failed"] },
+      "name": "Indrava Trigger",
+      "type": "n8n-nodes-indrava.indravaTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "credentials": { "indravaApi": { "name": "Indrava API" } }
+    },
+    {
+      "parameters": { "text": "=Indrava: {{$json.type}} for post {{$json.data.postId}}" },
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "Indrava Trigger": { "main": [[{ "node": "Slack", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}
